@@ -1,86 +1,104 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/data/site";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const inputClass =
-  "mt-2 min-h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100";
+  "mt-2 min-h-11 w-full rounded-sm border border-zinc-200 bg-white px-4 text-sm text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-zinc-950";
+
+const contactItems = [
+  { icon: Phone, label: "WhatsApp", getValue: (c: typeof site.contact) => c.whatsapp },
+  { icon: Mail, label: "Email", getValue: (c: typeof site.contact) => c.email },
+  { icon: MapPin, label: "Area layanan", getValue: (c: typeof site.contact) => c.area },
+];
 
 export function ContactSection() {
   return (
-    <section id="kontak" className="bg-slate-50 py-20 sm:py-24">
+    <section id="kontak" className="bg-white py-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <SectionHeader
               eyebrow="Quotation sparepart"
               title="Kirim kebutuhan part HELI Anda"
-              description="Form ini masih statis untuk tahap katalog. Integrasi WhatsApp, email, atau CRM bisa ditambahkan pada tahap berikutnya."
+              description="Tim kami akan cek kompatibilitas dan kirimkan penawaran sesuai model dan kebutuhan Anda."
             />
-            <div className="mt-8 space-y-4">
-              <div className="flex gap-4 rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200">
-                <Phone className="mt-1 text-red-700" size={22} />
-                <div>
-                  <p className="font-bold text-slate-950">WhatsApp</p>
-                  <p className="mt-1 text-sm text-slate-600">{site.contact.whatsapp}</p>
+            <div className="mt-10 space-y-3">
+              {contactItems.map(({ icon: Icon, label, getValue }) => (
+                <div key={label} className="flex gap-4 border border-zinc-200 p-5">
+                  <Icon className="mt-0.5 shrink-0 text-red-600" size={18} />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+                      {label}
+                    </p>
+                    <p className="mt-1 text-sm text-zinc-950">{getValue(site.contact)}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex gap-4 rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200">
-                <Mail className="mt-1 text-red-700" size={22} />
-                <div>
-                  <p className="font-bold text-slate-950">Email</p>
-                  <p className="mt-1 text-sm text-slate-600">{site.contact.email}</p>
-                </div>
-              </div>
-              <div className="flex gap-4 rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200">
-                <MapPin className="mt-1 text-red-700" size={22} />
-                <div>
-                  <p className="font-bold text-slate-950">Area layanan</p>
-                  <p className="mt-1 text-sm text-slate-600">{site.contact.area}</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <form className="rounded-lg bg-white p-6 shadow-xl ring-1 ring-slate-200 sm:p-8">
+          <form className="border border-zinc-200 p-8">
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Nama
                 <input className={inputClass} type="text" name="name" placeholder="Nama lengkap" />
               </label>
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Perusahaan
-                <input className={inputClass} type="text" name="company" placeholder="Nama perusahaan" />
+                <input
+                  className={inputClass}
+                  type="text"
+                  name="company"
+                  placeholder="Nama perusahaan"
+                />
               </label>
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Nomor WhatsApp
                 <input className={inputClass} type="tel" name="whatsapp" placeholder="+62..." />
               </label>
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Model forklift HELI
-                <input className={inputClass} type="text" name="model" placeholder="Contoh: CPCD30, CPD25" />
+                <input
+                  className={inputClass}
+                  type="text"
+                  name="model"
+                  placeholder="Contoh: CPCD30, CPD25"
+                />
               </label>
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Part yang dicari
-                <input className={inputClass} type="text" name="part" placeholder="Contoh: oil filter, chain" />
+                <input
+                  className={inputClass}
+                  type="text"
+                  name="part"
+                  placeholder="Contoh: oil filter, chain"
+                />
               </label>
-              <label className="text-sm font-bold text-slate-800">
+              <label className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Part number jika ada
-                <input className={inputClass} type="text" name="partNumber" placeholder="Contoh: H24C4-xxxxx" />
+                <input
+                  className={inputClass}
+                  type="text"
+                  name="partNumber"
+                  placeholder="Contoh: H24C4-xxxxx"
+                />
               </label>
             </div>
-            <label className="mt-5 block text-sm font-bold text-slate-800">
+            <label className="mt-5 block text-xs font-semibold uppercase tracking-widest text-zinc-500">
               Pesan
               <textarea
-                className={`${inputClass} min-h-36 py-3`}
+                className={`${inputClass} min-h-28 py-3`}
                 name="message"
                 placeholder="Tambahkan foto/nameplate lewat WhatsApp agar tim bisa cek kompatibilitas lebih cepat."
               />
             </label>
-            <Button href="#" variant="dark" className="mt-6 w-full">
+            <button
+              type="submit"
+              className="mt-6 w-full rounded-sm bg-zinc-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-600"
+            >
               Kirim Permintaan Quotation
-            </Button>
+            </button>
           </form>
         </div>
       </Container>

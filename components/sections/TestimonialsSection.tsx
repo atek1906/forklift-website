@@ -1,32 +1,29 @@
-import { Quote } from "lucide-react";
 import { site } from "@/data/site";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function TestimonialsSection() {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="bg-zinc-50 py-24">
       <Container>
         <SectionHeader
           eyebrow="Testimonial"
           title="Dipercaya tim operasional yang butuh kepastian"
-          description="Contoh pengalaman pelanggan dari industri warehouse, manufaktur, dan logistik."
+          description="Pengalaman pelanggan dari industri warehouse, manufaktur, dan logistik."
         />
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px bg-zinc-200 lg:grid-cols-3">
           {site.testimonials.map((testimonial) => (
-            <Card key={testimonial.name} className="p-6">
-              <Quote className="text-amber-500" size={30} />
-              <p className="mt-6 text-base leading-8 text-slate-700">
-                &quot;{testimonial.quote}&quot;
+            <div key={testimonial.name} className="flex flex-col bg-white p-8">
+              <p className="flex-1 text-base leading-8 text-zinc-700">
+                &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <div className="mt-8 border-t border-slate-200 pt-5">
-                <p className="font-bold text-slate-950">{testimonial.name}</p>
-                <p className="mt-1 text-sm text-slate-600">
-                  {testimonial.role}, {testimonial.company}
+              <div className="mt-8 border-t border-zinc-100 pt-6">
+                <p className="font-bold text-zinc-950">{testimonial.name}</p>
+                <p className="mt-1 text-sm text-zinc-500">
+                  {testimonial.role} · {testimonial.company}
                 </p>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </Container>
