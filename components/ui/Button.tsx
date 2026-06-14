@@ -6,11 +6,9 @@ type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const variants = {
-  primary:
-    "bg-amber-400 text-slate-950 shadow-[0_18px_40px_rgba(245,158,11,0.28)] hover:bg-amber-300",
-  secondary:
-    "border border-white/20 bg-white/8 text-white hover:border-amber-300/60 hover:bg-white/12",
-  dark: "bg-slate-950 text-white hover:bg-slate-800",
+  primary: "bg-red-600 text-white hover:bg-red-700",
+  secondary: "border border-white/25 text-white hover:border-white/50 hover:bg-white/10",
+  dark: "bg-zinc-950 text-white hover:bg-zinc-800",
 };
 
 export function Button({
@@ -21,7 +19,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <a
-      className={`inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-bold transition ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-sm px-6 text-sm font-semibold transition ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

@@ -6,16 +6,18 @@ const icons = [PackageCheck, BadgeCheck, Wrench, MapPin];
 
 export function TrustSection() {
   return (
-    <section className="bg-slate-950 pb-12 text-white">
+    <section className="border-b border-zinc-100 bg-white py-16">
       <Container>
-        <div className="grid overflow-hidden rounded-lg border border-white/10 bg-white/[0.06] shadow-2xl sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid divide-y divide-zinc-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {site.trustStats.map((stat, index) => {
             const Icon = icons[index];
             return (
-              <div key={stat.label} className="border-white/10 p-6 sm:border-r last:border-r-0">
-                <Icon className="mb-5 text-amber-300" size={26} />
-                <p className="text-3xl font-black">{stat.value}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{stat.label}</p>
+              <div key={stat.label} className="px-8 py-8 first:pl-0 last:pr-0">
+                <div className="mb-4 grid size-10 place-items-center rounded-sm bg-red-50 text-red-600">
+                  <Icon size={20} />
+                </div>
+                <p className="text-2xl font-black text-zinc-950">{stat.value}</p>
+                <p className="mt-1.5 text-sm leading-6 text-zinc-500">{stat.label}</p>
               </div>
             );
           })}
